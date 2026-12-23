@@ -1,10 +1,10 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-  font-family: 'Segoe UI', sans-serif;
+  font-family: 'Press Start 2P', sans-serif;
   overflow: hidden;
   background: transparent;
-  color: white;
+  color: #fff;
 }
 
 #overlay {
@@ -22,84 +22,205 @@ body {
   z-index: 0;
 }
 
-#header {
+#vignette {
   position: absolute;
-  top: 20px;
+  inset: 0;
+  background: radial-gradient(circle at 50% 40%, transparent 40%, rgba(10, 5, 30, 0.65) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ---------- LOGO HAUT ---------- */
+#logo-area {
+  position: absolute;
+  top: 80px;
   left: 50%;
   transform: translateX(-50%);
   text-align: center;
   z-index: 2;
 }
 
-#header h1 { font-size: 2.5rem; text-shadow: 0 0 10px #000; }
-#header p { font-size: 1rem; opacity: 0.8; }
-
-#countdown-container {
-  position: absolute;
-  bottom: 80px;
-  left: 60px;
-  z-index: 2;
+#title {
+  font-size: 3.2rem;
+  letter-spacing: 2px;
+  color: #ffd86b;
+  text-shadow:
+    0 0 12px rgba(255, 200, 80, 0.7),
+    4px 4px 0 #7a3b12,
+    8px 8px 0 rgba(0,0,0,0.6);
 }
 
-#countdown-label {
-  display: block;
+#subtitle {
+  margin-top: 10px;
+  font-size: 1.2rem;
+  color: #fff;
+  letter-spacing: 4px;
+  text-shadow: 3px 3px 0 #000;
+}
+
+/* ---------- BAS GAUCHE ---------- */
+#bottom-left {
+  position: absolute;
+  bottom: 110px;
+  left: 60px;
+  z-index: 3;
+}
+
+#live-description {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   font-size: 0.9rem;
+  color: #ffd86b;
   letter-spacing: 2px;
-  color: #ffd700;
+  margin-bottom: 12px;
+  text-shadow: 0 0 8px rgba(0,0,0,0.8);
+}
+
+#live-description .line {
+  width: 28px;
+  height: 2px;
+  background: #ffd86b;
+  display: inline-block;
 }
 
 #countdown {
-  font-size: 4rem;
-  font-weight: bold;
-  text-shadow: 0 0 20px #000;
+  font-size: 5.5rem;
+  color: #fff;
+  text-shadow:
+    0 0 20px rgba(255,255,255,0.4),
+    6px 6px 0 rgba(0,0,0,0.85);
+  line-height: 1;
 }
 
-#character-container {
+/* ---------- PERSONNAGE + BULLE ---------- */
+#character-zone {
   position: absolute;
-  bottom: 80px;
-  right: 120px;
-  z-index: 3;
+  bottom: 90px;
+  right: 140px;
+  z-index: 4;
   display: flex;
   align-items: flex-end;
-  gap: 16px;
+  gap: 20px;
+}
+
+#character-wrapper {
+  animation: float 2.4s ease-in-out infinite alternate;
 }
 
 #character {
-  width: 180px;
+  width: 210px;
   image-rendering: pixelated;
-  animation: idle 2s infinite alternate;
+  filter: drop-shadow(0 12px 18px rgba(0,0,0,0.6));
 }
 
-@keyframes idle {
+@keyframes float {
   from { transform: translateY(0); }
-  to   { transform: translateY(-6px); }
+  to   { transform: translateY(-8px); }
 }
 
-#bubble {
-  background: rgba(20, 20, 30, 0.9);
-  border-radius: 16px;
-  padding: 14px 18px;
-  max-width: 320px;
-  font-size: 0.95rem;
-  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+#bubble-wrapper {
+  position: relative;
+  margin-bottom: 40px;
+}
+
+#bubble-frame {
+  background: rgba(16, 14, 28, 0.92);
+  border: 2px solid var(--frame-color, #ff5fa2);
+  border-radius: 14px;
+  padding: 16px 20px;
+  max-width: 400px;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.05) inset,
+    0 0 24px var(--frame-glow, rgba(255, 95, 162, 0.6)),
+    0 10px 30px rgba(0,0,0,0.7);
   transition: opacity 0.3s ease;
 }
 
-#bubble.hidden { opacity: 0; }
+#bubble-frame.hidden { opacity: 0; }
 
-#bubble-name {
-  display: block;
-  font-weight: bold;
-  color: #ffd700;
-  margin-bottom: 4px;
+/* petite queue de bulle */
+#bubble-frame::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  left: 36px;
+  width: 0;
+  height: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-top: 12px solid var(--frame-color, #ff5fa2);
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.6));
 }
 
-#chat-frame {
+#bubble-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+/* pilule du nom */
+#name-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--name-frame-color, #ff5fa2);
+  background: rgba(255, 95, 162, 0.15);
+  font-size: 0.7rem;
+  color: #fff;
+  box-shadow: 0 0 12px var(--name-frame-glow, rgba(255, 95, 162, 0.7));
+}
+
+#name-pill .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--name-frame-color, #ff5fa2);
+  box-shadow: 0 0 8px var(--name-frame-color, #ff5fa2);
+}
+
+#bubble-description {
+  font-size: 0.65rem;
+  color: #b9b4d6;
+  letter-spacing: 1px;
+}
+
+#bubble-text {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #f5f3ff;
+}
+
+/* ---------- BARRE STATUT ---------- */
+#status-bar {
   position: absolute;
-  bottom: 20px;
-  left: 20px;
-  width: 320px;
-  height: 400px;
-  z-index: 2;
+  bottom: 24px;
+  left: 60px;
+  display: flex;
+  gap: 10px;
+  z-index: 4;
+}
+
+.status-chip {
+  font-family: 'Press Start 2P', sans-serif;
+  font-size: 0.55rem;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(20, 18, 35, 0.85);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #d9d5f2;
+}
+
+.status-chip.event {
+  border-color: #e63946;
+  color: #ffb3b3;
+}
+
+.status-chip.plain {
   background: transparent;
+  border: none;
+  color: #cfcae6;
 }
