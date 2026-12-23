@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VoltyxStream - Admin</title>
   <link rel="stylesheet" href="../assets/css/admin.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <div id="login-screen">
+  <div id="login-screen" class="card-center">
     <h2>Connexion Admin</h2>
     <input type="email" id="email" placeholder="Email" />
     <input type="password" id="password" placeholder="Mot de passe" />
@@ -16,40 +17,53 @@
   </div>
 
   <div id="dashboard" class="hidden">
-    <h1>Dashboard VoltyxStream</h1>
+    <header class="dashboard-header">
+      <h1>Dashboard VoltyxStream</h1>
+      <button id="logout-btn" class="secondary">Déconnexion</button>
+    </header>
 
-    <section>
-      <h2>Général</h2>
-      <label>Titre principal <input id="title-input" type="text" /></label>
-      <label>Sous-titre <input id="subtitle-input" type="text" /></label>
-      <label>Description / label compteur <input id="desc-input" type="text" /></label>
-      <label>Image de fond (URL) <input id="bg-input" type="text" /></label>
-      <label>Personnage (URL) <input id="char-input" type="text" /></label>
-    </section>
+    <main class="grid">
+      <section class="card">
+        <h2>Général</h2>
+        <label>Titre principal <input id="title-input" type="text" /></label>
+        <label>Sous-titre <input id="subtitle-input" type="text" /></label>
+        <label>Description compteur <input id="desc-input" type="text" /></label>
+        <label>Image de fond (URL) <input id="bg-input" type="text" /></label>
+        <label>Personnage (URL) <input id="char-input" type="text" /></label>
+      </section>
 
-    <section>
-      <h2>Compte à rebours</h2>
-      <label>Date et heure cible <input id="countdown-input" type="datetime-local" /></label>
-    </section>
+      <section class="card">
+        <h2>Compte à rebours</h2>
+        <label>Date et heure cible <input id="countdown-input" type="datetime-local" /></label>
 
-    <section>
-      <h2>Couleurs des encadrés</h2>
-      <label>Couleur cadre de la bulle
-        <input id="bubble-color-input" type="color" value="#ff5fa2" />
-      </label>
-      <label>Couleur cadre du nom
-        <input id="name-color-input" type="color" value="#ff5fa2" />
-      </label>
-    </section>
+        <h2 class="mt">Couleurs des encadrés</h2>
+        <label>Couleur cadre de la bulle
+          <div class="color-row">
+            <input id="bubble-color-input" type="color" value="#ff5fa2" />
+            <span id="bubble-color-value">#ff5fa2</span>
+          </div>
+        </label>
+        <label>Couleur cadre du nom
+          <div class="color-row">
+            <input id="name-color-input" type="color" value="#ff5fa2" />
+            <span id="name-color-value">#ff5fa2</span>
+          </div>
+        </label>
+      </section>
 
-    <section>
-      <h2>Phrases du personnage</h2>
-      <div id="quotes-list"></div>
-      <button id="add-quote">+ Ajouter une phrase</button>
-    </section>
+      <section class="card full">
+        <h2>Chat live</h2>
+        <label>URL du live (Twitch ou YouTube) <input id="chat-input" type="text" placeholder="https://twitch.tv/tonpseudo" /></label>
+      </section>
 
-    <button id="save-btn">Enregistrer</button>
-    <button id="logout-btn">Déconnexion</button>
+      <section class="card full">
+        <h2>Phrases du personnage</h2>
+        <div id="quotes-list"></div>
+        <button id="add-quote" class="secondary">+ Ajouter une phrase</button>
+      </section>
+    </main>
+
+    <button id="save-btn" class="save">Enregistrer</button>
   </div>
 
   <script type="module" src="../assets/js/admin.js"></script>
