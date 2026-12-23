@@ -1,0 +1,105 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+  background: transparent;
+  color: white;
+}
+
+#overlay {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#background {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+#header {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 2;
+}
+
+#header h1 { font-size: 2.5rem; text-shadow: 0 0 10px #000; }
+#header p { font-size: 1rem; opacity: 0.8; }
+
+#countdown-container {
+  position: absolute;
+  bottom: 80px;
+  left: 60px;
+  z-index: 2;
+}
+
+#countdown-label {
+  display: block;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  color: #ffd700;
+}
+
+#countdown {
+  font-size: 4rem;
+  font-weight: bold;
+  text-shadow: 0 0 20px #000;
+}
+
+#character-container {
+  position: absolute;
+  bottom: 80px;
+  right: 120px;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+#character {
+  width: 180px;
+  image-rendering: pixelated;
+  animation: idle 2s infinite alternate;
+}
+
+@keyframes idle {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-6px); }
+}
+
+#bubble {
+  background: rgba(20, 20, 30, 0.9);
+  border-radius: 16px;
+  padding: 14px 18px;
+  max-width: 320px;
+  font-size: 0.95rem;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+  transition: opacity 0.3s ease;
+}
+
+#bubble.hidden { opacity: 0; }
+
+#bubble-name {
+  display: block;
+  font-weight: bold;
+  color: #ffd700;
+  margin-bottom: 4px;
+}
+
+#chat-frame {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  width: 320px;
+  height: 400px;
+  z-index: 2;
+  background: transparent;
+}
