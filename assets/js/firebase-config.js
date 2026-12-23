@@ -4,12 +4,12 @@ import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebas
 import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "TA_CLE_API",
+  apiKey: "AIzaSyDO85fLzDuJvwB9VCD-GOYbfnkkWRpUMWM",
   authDomain: "voltyxstream.firebaseapp.com",
   projectId: "voltyxstream",
-  storageBucket: "voltyxstream.appspot.com",
-  messagingSenderId: "TON_SENDER_ID",
-  appId: "TON_APP_ID"
+  storageBucket: "voltyxstream.firebasestorage.app",
+  messagingSenderId: "499102931944",
+  appId: "1:499102931944 :web :afb3b1a0940797667f625d"
 };
 
 const app = initializeApp(firebaseConfig);
