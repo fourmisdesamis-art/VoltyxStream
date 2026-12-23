@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoltyxStream - Overlay</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div id="overlay">
+    <div id="background"></div>
+
+    <div id="header">
+      <h1 id="title">Titre du live</h1>
+      <p id="description">Description</p>
+    </div>
+
+    <div id="countdown-container">
+      <span id="countdown-label">LE LIVE COMMENCE DANS</span>
+      <div id="countdown">00:00:00</div>
+    </div>
+
+    <div id="character-container">
+      <img id="character" src="" alt="Personnage" />
+      <div id="bubble" class="hidden">
+        <span id="bubble-name">Lutin</span>
+        <span id="bubble-text"></span>
+      </div>
+    </div>
+
+    <iframe id="chat-frame" src="" frameborder="0"></iframe>
+  </div>
+
+  <script type="module" src="assets/js/index.js"></script>
+</body>
+</html>
