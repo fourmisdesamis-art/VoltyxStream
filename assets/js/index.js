@@ -11,7 +11,7 @@ const bubbleFrame = document.getElementById("bubble-frame");
 const bubbleNameEl = document.getElementById("bubble-name");
 const bubbleDescEl = document.getElementById("bubble-description");
 const bubbleTextEl = document.getElementById("bubble-text");
-const namePill = document.getElementById("name-pill");
+const chatMessagesEl = document.getElementById("chat-messages");
 
 let countdownInterval = null;
 let bubbleTimeout = null;
@@ -24,16 +24,13 @@ onSnapshot(configRef, (snap) => {
   if (!snap.exists()) return;
   const data = snap.data();
 
-  // textes
-  titleEl.textContent = data.title || "TITRE";
+  titleEl.textContent = data.title || "Titre";
   subtitleEl.textContent = data.subtitle || "";
-  descEl.textContent = data.description || "";
+  descEl.textContent = data.description || "Le live commence dans";
 
-  // fond / perso
   if (data.backgroundUrl) bgEl.style.backgroundImage = `url(${data.backgroundUrl})`;
   if (data.characterUrl) characterEl.src = data.characterUrl;
 
-  // couleurs des encadrés
   if (data.bubbleFrameColor) {
     document.documentElement.style.setProperty("--frame-color", data.bubbleFrameColor);
     document.documentElement.style.setProperty("--frame-glow", hexToGlow(data.bubbleFrameColor));
@@ -43,12 +40,12 @@ onSnapshot(configRef, (snap) => {
     document.documentElement.style.setProperty("--name-frame-glow", hexToGlow(data.nameFrameColor));
   }
 
-  // compte à rebours
   startCountdown(data.countdownTarget);
 
-  // phrases
   quotes = data.quotes || [];
   if (quotes.length) startQuotes();
+
+  if (data.chatUrl) startChat(data.chatUrl);
 });
 
 function hexToGlow(hex) {
@@ -67,24 +64,17 @@ function startCountdown(targetTimestamp) {
 
   const update = () => {
     const diff = target - Date.now();
-
     if (diff <= 0) {
       countdownEl.textContent = "00:00";
       return;
     }
-
     const h = Math.floor(diff / (1000 * 60 * 60));
     const m = Math.floor((diff / (1000 * 60)) % 60);
     const s = Math.floor((diff / 1000) % 60);
 
-    // Format style "10:37" si < 1h, sinon "01:10:37"
-    if (h > 0) {
-      countdownEl.textContent =
-        `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-    } else {
-      countdownEl.textContent =
-        `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-    }
+    countdownEl.textContent = h > 0
+      ? `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`
+      : `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
   };
 
   update();
@@ -96,9 +86,7 @@ function startQuotes() {
 
   const showNext = () => {
     let index = Math.floor(Math.random() * quotes.length);
-    if (quotes.length > 1 && index === lastQuoteIndex) {
-      index = (index + 1) % quotes.length;
-    }
+    if (quotes.length > 1 && index === lastQuoteIndex) index = (index + 1) % quotes.length;
     lastQuoteIndex = index;
 
     const q = quotes[index];
@@ -114,4 +102,57 @@ function startQuotes() {
   };
 
   showNext();
+}
+
+// ---------- CHAT LIVE ----------
+function startChat(url) {
+  const messagesEl = chatMessagesEl;
+  messagesEl.innerHTML = "";
+
+  // Détection Twitch
+  const twitchMatch = url.match(/twitch\.tv\/([a-zA-Z0-9_]+)/);
+  if (twitchMatch) {
+    const channel = twitchMatch[1].toLowerCase();
+    const ws = new WebSocket("wss://irc-ws.chat.twitch.tv:443");
+
+    ws.onopen = () => {
+      ws.send("PASS SCHMOOPIIE");
+      ws.send("NICK justinfan12345");
+      ws.send(`JOIN #${channel}`);
+    };
+
+    ws.onmessage = (event) => {
+      const lines = event.data.split("\r\n");
+      lines.forEach((line) => {
+        if (line.includes("PRIVMSG")) {
+          const match = line.match(/^:(\w+)!.*PRIVMSG\s+#\w+\s+:(.*)$/);
+          if (match) addChatMessage(match[1], match[2]);
+        }
+      });
+    };
+    return;
+  }
+
+  // Détection YouTube
+  const ytMatch = url.match(/youtube\.com\/watch\?v=([a-zA-Z0-9_-]+)/) ||
+                  url.match(/youtu\.be\/([a-zA-Z0-9_-]+)/);
+  if (ytMatch) {
+    const videoId = ytMatch[1];
+    // YouTube chat nécessite une API key pour être lu en live.
+    // On affiche un message d'info à la place.
+    addChatMessage("Système", "Chat YouTube connecté (API requise pour lecture live)");
+    return;
+  }
+}
+
+function addChatMessage(author, text) {
+  const msg = document.createElement("div");
+  msg.className = "chat-message";
+  msg.innerHTML = `<span class="author">${author}</span>${text}`;
+  chatMessagesEl.appendChild(msg);
+
+  // Garder seulement 8 messages max
+  while (chatMessagesEl.children.length > 8) {
+    chatMessagesEl.removeChild(chatMessagesEl.firstChild);
+  }
 }
