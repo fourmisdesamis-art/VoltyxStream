@@ -1,7 +1,7 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-  font-family: 'Press Start 2P', sans-serif;
+  font-family: 'Inter', sans-serif;
   overflow: hidden;
   background: transparent;
   color: #fff;
@@ -25,72 +25,58 @@ body {
 #vignette {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 40%, transparent 40%, rgba(10, 5, 30, 0.65) 100%);
+  background: radial-gradient(circle at 50% 40%, transparent 45%, rgba(10, 5, 30, 0.6) 100%);
   z-index: 1;
   pointer-events: none;
-}
-
-/* ---------- LOGO HAUT ---------- */
-#logo-area {
-  position: absolute;
-  top: 80px;
-  left: 50%;
-  transform: translateX(-50%);
-  text-align: center;
-  z-index: 2;
-}
-
-#title {
-  font-size: 3.2rem;
-  letter-spacing: 2px;
-  color: #ffd86b;
-  text-shadow:
-    0 0 12px rgba(255, 200, 80, 0.7),
-    4px 4px 0 #7a3b12,
-    8px 8px 0 rgba(0,0,0,0.6);
-}
-
-#subtitle {
-  margin-top: 10px;
-  font-size: 1.2rem;
-  color: #fff;
-  letter-spacing: 4px;
-  text-shadow: 3px 3px 0 #000;
 }
 
 /* ---------- BAS GAUCHE ---------- */
 #bottom-left {
   position: absolute;
-  bottom: 110px;
+  bottom: 120px;
   left: 60px;
   z-index: 3;
+  max-width: 520px;
 }
 
-#live-description {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 0.9rem;
+#title {
+  font-family: 'Press Start 2P', sans-serif; /* titre façon logo pixel */
+  font-size: 2.4rem;
   color: #ffd86b;
   letter-spacing: 2px;
-  margin-bottom: 12px;
-  text-shadow: 0 0 8px rgba(0,0,0,0.8);
+  text-shadow:
+    0 0 14px rgba(255, 200, 80, 0.6),
+    4px 4px 0 #7a3b12,
+    8px 8px 0 rgba(0,0,0,0.55);
+  margin-bottom: 8px;
 }
 
-#live-description .line {
-  width: 28px;
-  height: 2px;
-  background: #ffd86b;
-  display: inline-block;
+#subtitle {
+  font-size: 1rem;
+  color: #fff;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 #000;
+  margin-bottom: 26px;
+}
+
+#live-label {
+  font-size: 0.95rem;
+  color: #ffd86b;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  text-shadow: 0 0 8px rgba(0,0,0,0.9);
 }
 
 #countdown {
-  font-size: 5.5rem;
+  font-family: 'Press Start 2P', sans-serif;
+  font-size: 4.6rem;
   color: #fff;
-  text-shadow:
-    0 0 20px rgba(255,255,255,0.4),
-    6px 6px 0 rgba(0,0,0,0.85);
   line-height: 1;
+  text-shadow:
+    0 0 22px rgba(255,255,255,0.35),
+    6px 6px 0 rgba(0,0,0,0.85);
 }
 
 /* ---------- PERSONNAGE + BULLE ---------- */
@@ -139,7 +125,6 @@ body {
 
 #bubble-frame.hidden { opacity: 0; }
 
-/* petite queue de bulle */
 #bubble-frame::after {
   content: "";
   position: absolute;
@@ -160,7 +145,6 @@ body {
   margin-bottom: 10px;
 }
 
-/* pilule du nom */
 #name-pill {
   display: inline-flex;
   align-items: center;
@@ -169,7 +153,8 @@ body {
   border-radius: 999px;
   border: 2px solid var(--name-frame-color, #ff5fa2);
   background: rgba(255, 95, 162, 0.15);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 600;
   color: #fff;
   box-shadow: 0 0 12px var(--name-frame-glow, rgba(255, 95, 162, 0.7));
 }
@@ -183,15 +168,51 @@ body {
 }
 
 #bubble-description {
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   color: #b9b4d6;
   letter-spacing: 1px;
 }
 
 #bubble-text {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   line-height: 1.5;
   color: #f5f3ff;
+}
+
+/* ---------- CHAT LIVE ---------- */
+#chat-container {
+  position: absolute;
+  bottom: 90px;
+  left: 60px;
+  width: 360px;
+  max-height: 300px;
+  overflow: hidden;
+  z-index: 5;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.chat-message {
+  background: rgba(16, 14, 28, 0.75);
+  border-left: 3px solid var(--frame-color, #ff5fa2);
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  color: #f0ecff;
+  animation: slideIn 0.25s ease;
+}
+
+.chat-message .author {
+  font-weight: 700;
+  color: #ffd86b;
+  margin-right: 6px;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
 }
 
 /* ---------- BARRE STATUT ---------- */
@@ -205,8 +226,7 @@ body {
 }
 
 .status-chip {
-  font-family: 'Press Start 2P', sans-serif;
-  font-size: 0.55rem;
+  font-size: 0.7rem;
   padding: 6px 10px;
   border-radius: 8px;
   background: rgba(20, 18, 35, 0.85);
