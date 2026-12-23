@@ -26,6 +26,9 @@ const charInput = document.getElementById("char-input");
 const countdownInput = document.getElementById("countdown-input");
 const bubbleColorInput = document.getElementById("bubble-color-input");
 const nameColorInput = document.getElementById("name-color-input");
+const bubbleColorValue = document.getElementById("bubble-color-value");
+const nameColorValue = document.getElementById("name-color-value");
+const chatInput = document.getElementById("chat-input");
 
 const quotesList = document.getElementById("quotes-list");
 const addQuoteBtn = document.getElementById("add-quote");
@@ -34,10 +37,17 @@ const logoutBtn = document.getElementById("logout-btn");
 
 let quotes = [];
 
+bubbleColorInput.addEventListener("input", () => {
+  bubbleColorValue.textContent = bubbleColorInput.value;
+});
+nameColorInput.addEventListener("input", () => {
+  nameColorValue.textContent = nameColorInput.value;
+});
+
 loginBtn.addEventListener("click", async () => {
   try {
     await signInWithEmailAndPassword(auth, emailInput.value, passwordInput.value);
-  } catch (e) {
+  } catch {
     loginError.textContent = "Identifiants invalides";
   }
 });
@@ -59,7 +69,6 @@ async function loadConfig() {
   const ref = doc(db, "config", "main");
   const snap = await getDoc(ref);
   if (!snap.exists()) return;
-
   const data = snap.data();
 
   titleInput.value = data.title || "";
@@ -67,8 +76,12 @@ async function loadConfig() {
   descInput.value = data.description || "";
   bgInput.value = data.backgroundUrl || "";
   charInput.value = data.characterUrl || "";
+  chatInput.value = data.chatUrl || "";
   bubbleColorInput.value = data.bubbleFrameColor || "#ff5fa2";
   nameColorInput.value = data.nameFrameColor || "#ff5fa2";
+  bubbleColorValue.textContent = bubbleColorInput.value;
+  nameColorValue.textContent = nameColorInput.value;
+
   countdownInput.value = data.countdownTarget
     ? new Date(data.countdownTarget).toISOString().slice(0, 16)
     : "";
@@ -88,10 +101,10 @@ function renderQuotes() {
     nameInput.value = q.name || "";
     nameInput.oninput = () => (quotes[i].name = nameInput.value);
 
-    const descInputQ = document.createElement("input");
-    descInputQ.placeholder = "Description (ex: Assistant du Père Noël)";
-    descInputQ.value = q.description || "";
-    descInputQ.oninput = () => (quotes[i].description = descInputQ.value);
+    const descQ = document.createElement("input");
+    descQ.placeholder = "Description";
+    descQ.value = q.description || "";
+    descQ.oninput = () => (quotes[i].description = descQ.value);
 
     const textInput = document.createElement("input");
     textInput.placeholder = "Phrase";
@@ -105,7 +118,7 @@ function renderQuotes() {
       renderQuotes();
     };
 
-    row.append(nameInput, descInputQ, textInput, delBtn);
+    row.append(nameInput, descQ, textInput, delBtn);
     quotesList.appendChild(row);
   });
 }
@@ -123,6 +136,7 @@ saveBtn.addEventListener("click", async () => {
     description: descInput.value,
     backgroundUrl: bgInput.value,
     characterUrl: charInput.value,
+    chatUrl: chatInput.value,
     bubbleFrameColor: bubbleColorInput.value,
     nameFrameColor: nameColorInput.value,
     countdownTarget: countdownInput.value
