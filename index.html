@@ -3,55 +3,59 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VoltyxStream - Admin</title>
-  <link rel="stylesheet" href="../assets/css/admin.css" />
+  <title>VoltyxStream - Overlay</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <!-- Police pixel façon Minecraft -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
 <body>
-  <div id="login-screen">
-    <h2>Connexion Admin</h2>
-    <input type="email" id="email" placeholder="Email" />
-    <input type="password" id="password" placeholder="Mot de passe" />
-    <button id="login-btn">Se connecter</button>
-    <p id="login-error"></p>
+  <div id="overlay">
+    <div id="background"></div>
+    <div id="vignette"></div>
+
+    <!-- TITRE / LOGO EN HAUT -->
+    <div id="logo-area">
+      <h1 id="title">THE STARNESS XMAS</h1>
+      <p id="subtitle">NATIONSGLORY</p>
+    </div>
+
+    <!-- BLOC BAS GAUCHE : DESCRIPTION + COMPTEUR -->
+    <div id="bottom-left">
+      <div id="live-description">
+        <span class="line"></span>
+        <span id="description">LE LIVE DE NOËL COMMENCE DANS</span>
+      </div>
+      <div id="countdown">10:37</div>
+    </div>
+
+    <!-- PERSONNAGE + BULLE -->
+    <div id="character-zone">
+      <div id="character-wrapper">
+        <img id="character" src="" alt="Personnage" />
+      </div>
+
+      <div id="bubble-wrapper">
+        <div id="bubble-frame">
+          <div id="bubble-header">
+            <div id="name-pill">
+              <span class="dot"></span>
+              <span id="bubble-name">Lutin</span>
+            </div>
+            <span id="bubble-description">Assistant du Père Noël</span>
+          </div>
+          <div id="bubble-text">Hé ! Bienvenue au Village de Noël !</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BARRE STATUT BAS GAUCHE -->
+    <div id="status-bar">
+      <span class="status-chip">Play <b>K</b></span>
+      <span class="status-chip event">● Événement de Noël</span>
+      <span class="status-chip plain">NationsGlory</span>
+    </div>
   </div>
 
-  <div id="dashboard" class="hidden">
-    <h1>Dashboard VoltyxStream</h1>
-
-    <section>
-      <h2>Général</h2>
-      <label>Titre principal <input id="title-input" type="text" /></label>
-      <label>Sous-titre <input id="subtitle-input" type="text" /></label>
-      <label>Description / label compteur <input id="desc-input" type="text" /></label>
-      <label>Image de fond (URL) <input id="bg-input" type="text" /></label>
-      <label>Personnage (URL) <input id="char-input" type="text" /></label>
-    </section>
-
-    <section>
-      <h2>Compte à rebours</h2>
-      <label>Date et heure cible <input id="countdown-input" type="datetime-local" /></label>
-    </section>
-
-    <section>
-      <h2>Couleurs des encadrés</h2>
-      <label>Couleur cadre de la bulle
-        <input id="bubble-color-input" type="color" value="#ff5fa2" />
-      </label>
-      <label>Couleur cadre du nom
-        <input id="name-color-input" type="color" value="#ff5fa2" />
-      </label>
-    </section>
-
-    <section>
-      <h2>Phrases du personnage</h2>
-      <div id="quotes-list"></div>
-      <button id="add-quote">+ Ajouter une phrase</button>
-    </section>
-
-    <button id="save-btn">Enregistrer</button>
-    <button id="logout-btn">Déconnexion</button>
-  </div>
-
-  <script type="module" src="../assets/js/admin.js"></script>
+  <script type="module" src="assets/js/index.js"></script>
 </body>
 </html>
