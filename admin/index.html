@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoltyxStream - Admin</title>
+  <link rel="stylesheet" href="../assets/css/admin.css" />
+</head>
+<body>
+  <div id="login-screen">
+    <h2>Connexion Admin</h2>
+    <input type="email" id="email" placeholder="Email" />
+    <input type="password" id="password" placeholder="Mot de passe" />
+    <button id="login-btn">Se connecter</button>
+    <p id="login-error"></p>
+  </div>
+
+  <div id="dashboard" class="hidden">
+    <h1>Dashboard VoltyxStream</h1>
+
+    <section>
+      <h2>Général</h2>
+      <label>Titre <input id="title-input" type="text" /></label>
+      <label>Description <input id="desc-input" type="text" /></label>
+      <label>Image de fond (URL) <input id="bg-input" type="text" /></label>
+      <label>Personnage (URL) <input id="char-input" type="text" /></label>
+      <label>Chat (URL embed) <input id="chat-input" type="text" /></label>
+    </section>
+
+    <section>
+      <h2>Compte à rebours</h2>
+      <label>Date et heure cible <input id="countdown-input" type="datetime-local" /></label>
+    </section>
+
+    <section>
+      <h2>Phrases du personnage</h2>
+      <div id="quotes-list"></div>
+      <button id="add-quote">+ Ajouter une phrase</button>
+    </section>
+
+    <button id="save-btn">Enregistrer</button>
+    <button id="logout-btn">Déconnexion</button>
+  </div>
+
+  <script type="module" src="../assets/js/admin.js"></script>
+</body>
+</html>
