@@ -5,30 +5,55 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VoltyxStream - Overlay</title>
   <link rel="stylesheet" href="assets/css/style.css" />
+  <!-- Police pixel façon Minecraft -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
 <body>
   <div id="overlay">
     <div id="background"></div>
+    <div id="vignette"></div>
 
-    <div id="header">
-      <h1 id="title">Titre du live</h1>
-      <p id="description">Description</p>
+    <!-- TITRE / LOGO EN HAUT -->
+    <div id="logo-area">
+      <h1 id="title">THE STARNESS XMAS</h1>
+      <p id="subtitle">NATIONSGLORY</p>
     </div>
 
-    <div id="countdown-container">
-      <span id="countdown-label">LE LIVE COMMENCE DANS</span>
-      <div id="countdown">00:00:00</div>
+    <!-- BLOC BAS GAUCHE : DESCRIPTION + COMPTEUR -->
+    <div id="bottom-left">
+      <div id="live-description">
+        <span class="line"></span>
+        <span id="description">LE LIVE DE NOËL COMMENCE DANS</span>
+      </div>
+      <div id="countdown">10:37</div>
     </div>
 
-    <div id="character-container">
-      <img id="character" src="" alt="Personnage" />
-      <div id="bubble" class="hidden">
-        <span id="bubble-name">Lutin</span>
-        <span id="bubble-text"></span>
+    <!-- PERSONNAGE + BULLE -->
+    <div id="character-zone">
+      <div id="character-wrapper">
+        <img id="character" src="" alt="Personnage" />
+      </div>
+
+      <div id="bubble-wrapper">
+        <div id="bubble-frame">
+          <div id="bubble-header">
+            <div id="name-pill">
+              <span class="dot"></span>
+              <span id="bubble-name">Lutin</span>
+            </div>
+            <span id="bubble-description">Assistant du Père Noël</span>
+          </div>
+          <div id="bubble-text">Hé ! Bienvenue au Village de Noël !</div>
+        </div>
       </div>
     </div>
 
-    <iframe id="chat-frame" src="" frameborder="0"></iframe>
+    <!-- BARRE STATUT BAS GAUCHE -->
+    <div id="status-bar">
+      <span class="status-chip">Play <b>K</b></span>
+      <span class="status-chip event">● Événement de Noël</span>
+      <span class="status-chip plain">NationsGlory</span>
+    </div>
   </div>
 
   <script type="module" src="assets/js/index.js"></script>
