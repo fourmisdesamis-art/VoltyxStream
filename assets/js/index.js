@@ -2,47 +2,63 @@ import { db } from "./firebase-config.js";
 import { doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const titleEl = document.getElementById("title");
+const subtitleEl = document.getElementById("subtitle");
 const descEl = document.getElementById("description");
 const bgEl = document.getElementById("background");
 const countdownEl = document.getElementById("countdown");
 const characterEl = document.getElementById("character");
-const bubbleEl = document.getElementById("bubble");
+const bubbleFrame = document.getElementById("bubble-frame");
 const bubbleNameEl = document.getElementById("bubble-name");
+const bubbleDescEl = document.getElementById("bubble-description");
 const bubbleTextEl = document.getElementById("bubble-text");
-const chatFrame = document.getElementById("chat-frame");
+const namePill = document.getElementById("name-pill");
 
 let countdownInterval = null;
 let bubbleTimeout = null;
 let lastQuoteIndex = -1;
+let quotes = [];
 
-// --- Écoute du document de configuration ---
 const configRef = doc(db, "config", "main");
+
 onSnapshot(configRef, (snap) => {
   if (!snap.exists()) return;
   const data = snap.data();
 
-  titleEl.textContent = data.title || "";
+  // textes
+  titleEl.textContent = data.title || "TITRE";
+  subtitleEl.textContent = data.subtitle || "";
   descEl.textContent = data.description || "";
 
-  if (data.backgroundUrl) {
-    bgEl.style.backgroundImage = `url(${data.backgroundUrl})`;
+  // fond / perso
+  if (data.backgroundUrl) bgEl.style.backgroundImage = `url(${data.backgroundUrl})`;
+  if (data.characterUrl) characterEl.src = data.characterUrl;
+
+  // couleurs des encadrés
+  if (data.bubbleFrameColor) {
+    document.documentElement.style.setProperty("--frame-color", data.bubbleFrameColor);
+    document.documentElement.style.setProperty("--frame-glow", hexToGlow(data.bubbleFrameColor));
+  }
+  if (data.nameFrameColor) {
+    document.documentElement.style.setProperty("--name-frame-color", data.nameFrameColor);
+    document.documentElement.style.setProperty("--name-frame-glow", hexToGlow(data.nameFrameColor));
   }
 
-  if (data.characterUrl) {
-    characterEl.src = data.characterUrl;
-  }
-
-  if (data.chatUrl) {
-    chatFrame.src = data.chatUrl;
-  } else {
-    chatFrame.src = "about:blank";
-  }
-
+  // compte à rebours
   startCountdown(data.countdownTarget);
-  startQuotes(data.quotes || []);
+
+  // phrases
+  quotes = data.quotes || [];
+  if (quotes.length) startQuotes();
 });
 
-// --- Compte à rebours ---
+function hexToGlow(hex) {
+  const c = hex.replace("#", "");
+  const r = parseInt(c.substring(0, 2), 16);
+  const g = parseInt(c.substring(2, 4), 16);
+  const b = parseInt(c.substring(4, 6), 16);
+  return `rgba(${r}, ${g}, ${b}, 0.65)`;
+}
+
 function startCountdown(targetTimestamp) {
   if (countdownInterval) clearInterval(countdownInterval);
   if (!targetTimestamp) return;
@@ -50,11 +66,10 @@ function startCountdown(targetTimestamp) {
   const target = new Date(targetTimestamp).getTime();
 
   const update = () => {
-    const now = Date.now();
-    const diff = target - now;
+    const diff = target - Date.now();
 
     if (diff <= 0) {
-      countdownEl.textContent = "00:00:00";
+      countdownEl.textContent = "00:00";
       return;
     }
 
@@ -62,18 +77,22 @@ function startCountdown(targetTimestamp) {
     const m = Math.floor((diff / (1000 * 60)) % 60);
     const s = Math.floor((diff / 1000) % 60);
 
-    countdownEl.textContent =
-      `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    // Format style "10:37" si < 1h, sinon "01:10:37"
+    if (h > 0) {
+      countdownEl.textContent =
+        `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    } else {
+      countdownEl.textContent =
+        `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
   };
 
   update();
   countdownInterval = setInterval(update, 1000);
 }
 
-// --- Messages du personnage ---
-function startQuotes(quotes) {
+function startQuotes() {
   if (bubbleTimeout) clearTimeout(bubbleTimeout);
-  if (!quotes.length) return;
 
   const showNext = () => {
     let index = Math.floor(Math.random() * quotes.length);
@@ -82,12 +101,14 @@ function startQuotes(quotes) {
     }
     lastQuoteIndex = index;
 
-    bubbleNameEl.textContent = quotes[index].name || "Lutin";
-    bubbleTextEl.textContent = quotes[index].text || "";
-    bubbleEl.classList.remove("hidden");
+    const q = quotes[index];
+    bubbleNameEl.textContent = q.name || "Lutin";
+    bubbleDescEl.textContent = q.description || "";
+    bubbleTextEl.textContent = q.text || "";
+    bubbleFrame.classList.remove("hidden");
 
     bubbleTimeout = setTimeout(() => {
-      bubbleEl.classList.add("hidden");
+      bubbleFrame.classList.add("hidden");
       bubbleTimeout = setTimeout(showNext, 3000);
     }, 6000);
   };
