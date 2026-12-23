@@ -5,25 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VoltyxStream - Overlay</title>
   <link rel="stylesheet" href="assets/css/style.css" />
-  <!-- Police pixel façon Minecraft -->
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
 <body>
   <div id="overlay">
     <div id="background"></div>
     <div id="vignette"></div>
 
-    <!-- TITRE / LOGO EN HAUT -->
-    <div id="logo-area">
-      <h1 id="title">THE STARNESS XMAS</h1>
-      <p id="subtitle">NATIONSGLORY</p>
-    </div>
-
-    <!-- BLOC BAS GAUCHE : DESCRIPTION + COMPTEUR -->
+    <!-- BLOC BAS GAUCHE : TITRE + COMPTEUR -->
     <div id="bottom-left">
-      <div id="live-description">
-        <span class="line"></span>
-        <span id="description">LE LIVE DE NOËL COMMENCE DANS</span>
+      <h1 id="title">The Starless Xmas</h1>
+      <p id="subtitle">NationsGlory</p>
+
+      <div id="live-label">
+        <span id="description">Le live de Noël commence dans</span>
       </div>
       <div id="countdown">10:37</div>
     </div>
@@ -48,9 +43,13 @@
       </div>
     </div>
 
-    <!-- BARRE STATUT BAS GAUCHE -->
+    <!-- CHAT LIVE -->
+    <div id="chat-container">
+      <div id="chat-messages"></div>
+    </div>
+
+    <!-- BARRE STATUT BAS -->
     <div id="status-bar">
-      <span class="status-chip">Play <b>K</b></span>
       <span class="status-chip event">● Événement de Noël</span>
       <span class="status-chip plain">NationsGlory</span>
     </div>
